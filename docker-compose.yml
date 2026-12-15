@@ -69,6 +69,34 @@ services:
       timeout: 3s
       retries: 5
 
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user_service/Dockerfile
+    container_name: gateflow-user-service
+    ports:
+      - "127.0.0.1:8001:8001"
+    restart: unless-stopped
+
+  product-service:
+    build:
+      context: .
+      dockerfile: services/product_service/Dockerfile
+    container_name: gateflow-product-service
+    ports:
+      - "127.0.0.1:8002:8002"
+    restart: unless-stopped
+
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order_service/Dockerfile
+    container_name: gateflow-order-service
+    ports:
+      - "127.0.0.1:8003:8003"
+    restart: unless-stopped
+
+
 volumes:
   postgres_data:
   redis_data:
