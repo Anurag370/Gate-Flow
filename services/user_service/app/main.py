@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 
-from app.database import Base, engine, get_db
+from app.database import engine, get_db
 from app import models
 from app.models import User
 from app.schemas import UserCreate, UserResponse
@@ -13,12 +13,7 @@ from app.schemas import UserCreate, UserResponse
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Development bootstrap: create missing tables.
-    async with engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
-
     yield
-
     await engine.dispose()
 
 

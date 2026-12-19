@@ -1,10 +1,30 @@
+from pathlib import Path
+
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
-    database_url: str
+def _find_env_file() -> str:
+    cwd = Path.cwd()
+    for directory in (cwd, *cwd.parents):
+        candidate = directory / ".env"
+        if candidate.is_file():
+            return str(candidate)
+    return ".env"
 
-    model_config = SettingsConfigDict(extra="ignore")
+
+class Settings(BaseSettings):
+    database_url: str = Field(
+        validation_alias=AliasChoices(
+            "USERS_DATABASE_URL",
+            "DATABASE_URL"
+        )
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=_find_env_file(),
+        extra="ignore"
+    )
 
 
 settings = Settings()
