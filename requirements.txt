@@ -7,7 +7,6 @@ httpx
 pydantic-settings
 alembic
 
-# Development dependencies
 pytest
 pytest-asyncio
 ruff

@@ -7,17 +7,15 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-# Add the User Service directory to Python's import path.
 SERVICE_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SERVICE_DIR))
 
-from app import models  # noqa: F401
+from app import models
 from app.config import settings
 from app.database import Base
 
 config = context.config
 
-# Use the service's configured database URL.
 database_url = settings.database_url
 if not os.environ.get("DATABASE_URL"):
     database_url = database_url.replace("@postgres:", "@localhost:")
